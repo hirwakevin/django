@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Member | Django CRUD</title>
+    <meta name="description" content="Register a new member to the directory.">
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+
+<body>
+    <div class="main-container animate-fade-in" style="max-width: 600px;">
+        <header class="page-header">
+            <div>
+                <h1>➕ New Member</h1>
+                <p>Fill in the details to register a new member.</p>
+            </div>
+            <a href="{% url 'index' %}" class="btn btn-outline">← Back</a>
+        </header>
+
+        <section class="card">
+            <form action="{% url 'addrec' %}" method="POST">
+                {% csrf_token %}
+
+                <div class="form-group">
+                    <label for="first">First Name</label>
+                    <div class="input-wrapper">
+                        <span class="input-icon">👤</span>
+                        <input type="text" name="first" id="first"
+                               placeholder="e.g., John" class="form-input" required autofocus>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="last">Last Name</label>
+                    <div class="input-wrapper">
+                        <span class="input-icon">👤</span>
+                        <input type="text" name="last" id="last"
+                               placeholder="e.g., Doe" class="form-input" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="country">Country</label>
+                    <div class="input-wrapper">
+                        <span class="input-icon">🌍</span>
+                        <input type="text" name="country" id="country"
+                               placeholder="e.g., Rwanda" class="form-input" required>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary" style="flex:1;">✓ Create Member</button>
+                    <a href="{% url 'index' %}" class="btn btn-outline" style="flex:1;">Cancel</a>
+                </div>
+            </form>
+        </section>
+    </div>
+</body>
+
+</html>
